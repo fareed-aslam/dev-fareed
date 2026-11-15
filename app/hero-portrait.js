@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
-import { portraitTones } from './ascii-portrait-data';
 import PortraitParticles from './portrait-particles';
+
+export const HeroRevealContext = createContext(false);
 
 export default function HeroPortrait({ children }) {
   const [revealed, setRevealed] = useState(false);
@@ -27,10 +28,10 @@ export default function HeroPortrait({ children }) {
     <div className="s-portrait-turn" ref={surface}>
       <div className="s-portrait-front" aria-hidden={revealed} inert={revealed}>
         <div className="s-portrait-heading"><span>The person behind the pixels</span><span>01 / Portrait</span></div>
-        <div className="s-portrait-art" role="img" aria-label="ASCII portrait of Muhammad Fareed, wearing glasses and a dark jacket"><pre aria-hidden="true">{portraitTones.map((line, y) => <span className="s-ascii-line" style={{ '--ascii-delay': (y % 12) * 7 }} key={y}>{line.map((run, x) => <span key={x} style={{ opacity: run.tone / 15 }}>{run.text}</span>)}{'\n'}</span>)}</pre></div>
+        <div className="s-portrait-art"><img className="s-ascii-portrait" src="/art/fareed-ascii.webp" width="960" height="1040" alt="ASCII portrait of Muhammad Fareed, wearing glasses and a dark jacket" loading="eager" fetchPriority="high" decoding="async" draggable="false" /></div>
         <div className="s-portrait-caption"><span>Muhammad Fareed<strong>Human. Developer. Detail person.</strong></span><span className="s-portrait-format">Rendered in characters.</span></div>
       </div>
-      <div id="hero-stack-face" className="s-portrait-back" aria-hidden={!revealed} inert={!revealed}>{children}</div>
+      <div id="hero-stack-face" className="s-portrait-back" aria-hidden={!revealed} inert={!revealed}><HeroRevealContext.Provider value={revealed}>{children}</HeroRevealContext.Provider></div>
       <PortraitParticles revealed={revealed} surface={surface} />
     </div>
     <button ref={toggle} className="s-portrait-toggle" aria-expanded={revealed} aria-controls="hero-stack-face" onClick={() => setRevealed(value => !value)}>

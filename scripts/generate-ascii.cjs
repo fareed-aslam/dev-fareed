@@ -1,7 +1,6 @@
 // Convert the supplied portrait into a text asset; no photo is shipped to visitors.
 const sharp = require('sharp');
-const fs = require('node:fs/promises');
-const path = require('node:path');
+const buildPortrait = require('./build-portrait.cjs');
 
 async function generate() {
   const source = process.argv[2];
@@ -63,8 +62,7 @@ async function generate() {
     lines.push(line);
     tones.push(runs);
   }
-  await fs.writeFile(path.join(__dirname, '../app/ascii-portrait-data.js'),
-    `// Generated from Fareed's supplied portrait by scripts/generate-ascii.cjs.\nexport const asciiPortrait = ${JSON.stringify(lines.join('\n'))};\nexport const portraitTones = ${JSON.stringify(tones)};\n`);
+  await buildPortrait(tones);
   console.log(`Generated ${columns} x ${rows} ASCII portrait.`);
 }
 generate().catch(error => { console.error(error); process.exitCode = 1; });

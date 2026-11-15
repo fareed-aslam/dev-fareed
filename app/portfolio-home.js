@@ -6,7 +6,7 @@ import { ArrowUpRight, ArrowDown, ArrowRight, Check, ChevronDown, Code2, Copy, D
 import { profile, projects, experience, skillGroups } from './portfolio-data';
 import useStudioChoreography from './use-studio-choreography';
 import MouseInteractions from './mouse-interactions';
-import HeroPortrait from './hero-portrait';
+import HeroPortrait, { HeroRevealContext } from './hero-portrait';
 import AboutScene from './about-scene';
 import ContactDialog from './contact-dialog';
 import { ProjectScreenshot, ProjectGallery } from './project-screenshots';
@@ -32,6 +32,7 @@ function Reveal({ children, className = '', delay = 0 }) {
 }
 
 function StackExplorer() {
+  const revealed = useContext(HeroRevealContext);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const paused = useContext(StudioMotionContext);
@@ -39,10 +40,10 @@ function StackExplorer() {
   const scene = useRef(null);
   const visible = useInView(scene, { amount: 0.2 });
   useEffect(() => {
-    if (!playing || paused || reduced || !visible) return;
+    if (!playing || paused || reduced || !visible || !revealed) return;
     const timer = setInterval(() => setActive(current => (current + 1) % layers.length), 2800);
     return () => clearInterval(timer);
-  }, [playing, paused, reduced, visible]);
+  }, [playing, paused, reduced, visible, revealed]);
   const layer = layers[active];
   const Icon = layer.icon;
   return <div className="s-explorer" ref={scene}>

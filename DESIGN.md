@@ -10,6 +10,7 @@ Profile, project, and experience content lives in `app/portfolio-data.js`. Eight
 
 - Hero text and portrait animate on page entry.
 - The ASCII portrait breaks into canvas particles to reveal the stack explorer; returning reconstructs the portrait.
+- The visible ASCII artwork is a pre-rendered WebP rather than thousands of hydrated text elements. Particle positions are sampled at generation time, capped at 640 (320 on small/low-core devices), and geometry is cached between hovers. The canvas uses CSS-pixel resolution, stops when idle/hidden, and hidden stack animations pause.
 - The compact About card shows the complete portrait artwork with subtle motion and pointer tilt.
 - Project cards use responsive screenshots, optional screenshot galleries, category filters, and native dialogs.
 - Header and footer contact buttons open a native dialog with WhatsApp and email links derived from the profile data.
