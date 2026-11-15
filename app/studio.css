@@ -119,11 +119,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .s-portrait-particles { position: absolute; inset: -70px; width: calc(100% + 140px); height: calc(100% + 140px); z-index: 4; pointer-events: none; opacity: 0; }
 .s-portrait-particles[data-active=true] { opacity: 1; }
 .s-portrait-front[aria-hidden=true], .s-portrait-back[aria-hidden=true] { pointer-events: none; }
-.s-portrait-card:not(.is-revealed) .s-stack-planes, .s-portrait-card:not(.is-revealed) .m-network * { animation-play-state: paused !important; }
 .s-portrait-heading { display: flex; justify-content: space-between; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--s-dark-line); font-size: 11px; }
 .s-portrait-heading > span:last-child { color: var(--s-dark-muted); font: 9px/1.5 monospace; }
-.s-portrait-art { flex: 1; min-height: 0; position: relative; overflow: hidden; }
-.s-ascii-portrait { position: absolute; inset: 10px 18px 0; display: block; width: calc(100% - 36px); height: calc(100% - 10px); object-fit: contain; user-select: none; }
+.s-portrait-art { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; overflow: hidden; padding: 10px 18px 0; }
+.s-portrait-art pre { margin: 0; color: var(--s-on-dark); font-family: 'Courier New', monospace; font-size: min(1cqw, .92cqh); font-weight: 700; line-height: 1; letter-spacing: 0; white-space: pre; user-select: none; }
 .s-portrait-caption { display: flex; justify-content: space-between; align-items: end; gap: 12px; padding: 19px 22px; border-top: 1px solid var(--s-dark-line); font-size: 12px; }
 .s-portrait-caption strong { display: block; margin-top: 5px; color: var(--s-dark-muted); font-size: 10px; font-weight: 400; }
 .s-portrait-format { color: var(--s-dark-muted); font: 9px/1.5 monospace; text-align: right; }

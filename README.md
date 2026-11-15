@@ -43,7 +43,7 @@ The current website does not require environment variables. Vercel handles the p
 - `public/projects/`: actual project screenshots in WebP format.
 - `public/art/`: About portrait artwork.
 - `scripts/check-site.cjs`: browser smoke checks.
-- `scripts/generate-ascii.cjs` and `scripts/build-portrait.cjs`: regenerate the cached ASCII artwork and lightweight particle map from a supplied photo path.
+- `scripts/generate-ascii.cjs`: regenerates the ASCII portrait from a supplied photo path.
 - `DESIGN.md`: visual and interaction notes.
 
 ## Browser checks
@@ -56,12 +56,10 @@ npm run check:browser
 
 Checks contact destinations, project filters, dialogs, stack controls, clipboard, responsive layout, reduced motion, notebook, resume, print, and content without JavaScript. Screenshots are written to ignored `.test-artifacts/`.
 
-To regenerate the portrait artwork and particle positions:
+To regenerate the portrait text asset:
 
 ```sh
 node scripts/generate-ascii.cjs "path/to/portrait.jpg"
 ```
 
 The original personal photograph is not included in this repository.
-
-To record production loading and rapid-hover frame timings with a 4x CPU slowdown, run `node scripts/measure-performance.cjs http://localhost:3021 after` against a production server on port 3021. Reports are written to ignored `.test-artifacts/`; timings vary by device and host load.
