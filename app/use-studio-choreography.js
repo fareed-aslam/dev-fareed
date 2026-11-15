@@ -21,8 +21,8 @@ export default function useStudioChoreography(scope, paused) {
       entrance.from(split.chars, { yPercent: 115, rotate: 9, opacity: 0, duration: 1.05, stagger: 0.018, transformOrigin: '0% 100%' }, 0.12)
         .from(root.querySelector('.s-intro'), { y: 20, opacity: 0, duration: 0.65 }, 0)
         .from(root.querySelectorAll('.s-hero-description, .s-hero-actions, .s-signoff'), { y: 30, opacity: 0, duration: 0.85, stagger: 0.12 }, 0.5)
-        .from(root.querySelector('.s-portrait-card'), { y: 24, opacity: 0, duration: .75, clearProps: 'opacity,transform' }, 0.2)
-        .from(root.querySelector('.s-ascii-portrait'), { y: 10, opacity: 0, duration: .65, clearProps: 'opacity,transform' }, 0.35)
+        .from(root.querySelector('.s-portrait-card'), { y: 45, clipPath: 'inset(8% 0 88% 0)', opacity: 0, duration: 1.15, clearProps: 'clipPath,opacity,transform' }, 0.2)
+        .from(root.querySelector('.s-ascii-portrait'), { clipPath: 'inset(0 0 100% 0)', opacity: .2, duration: 1.15, ease: 'power2.out', clearProps: 'clipPath,opacity' }, 0.45)
         .from(root.querySelectorAll('.s-plane'), { y: 50, opacity: 0, duration: 1.1, stagger: 0.13, clearProps: 'opacity' }, 0.6);
 
       root.querySelectorAll('.s-section-head h2, .s-about-copy h2, .s-notebook h2').forEach(heading => {
