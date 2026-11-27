@@ -1,22 +1,79 @@
-/* Optional pointer enhancement: native cursor and all keyboard/touch interactions stay intact. */
-:root { --p-spotlight: #bed9bb18; --p-project-shadow: #112c2620; }
-.p-follower { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 90; pointer-events: none; user-select: none; }
-.p-follower-center { position: absolute; width: 76px; height: 76px; top: -38px; left: -38px; display: grid; place-items: center; }
-.p-follower-ring { position: absolute; inset: 0; border: 2px solid var(--s-accent); border-radius: 50%; background: transparent; transition: background .2s, border-color .2s; }
-.p-follower[data-light=true] .p-follower-ring { border-color: var(--s-mint); }
-.p-follower[data-mode=link] .p-follower-ring { background: var(--p-spotlight); }
-.p-follower[data-mode=project] .p-follower-ring { border-color: var(--s-white); background: var(--s-white); box-shadow: 0 6px 24px var(--p-project-shadow); }
-.p-follower-label { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--s-ink); font-family: var(--s-body); font-size: 11px; opacity: 0; transform: translateY(5px) scale(.9); transition: opacity .18s, transform .25s; }
-.p-follower[data-mode=project] .p-follower-label { opacity: 1; transform: none; }
-.m-project-cursor { display: none; }
+:root { --p-spotlight: #bed9bb18; }
+
+:where(.p-hover-pointer, .s-nav a, .s-nav-cta, .s-text-link, .s-button, .s-secondary, .s-copy, .s-filters button, .s-project-open, .s-project-live-icon, .s-project h3 button, .s-project-links a, .s-footer-resume, .s-footer-bottom a, .s-portrait-toggle, .s-layer-buttons button)::after {
+  --corner-length: 7px;
+  --corner-line: 1px;
+  content: "";
+  position: absolute;
+  inset: -2px -4px;
+  color: var(--s-accent);
+  background:
+    linear-gradient(currentColor, currentColor) top left / var(--corner-length) var(--corner-line),
+    linear-gradient(currentColor, currentColor) top left / var(--corner-line) var(--corner-length),
+    linear-gradient(currentColor, currentColor) top right / var(--corner-length) var(--corner-line),
+    linear-gradient(currentColor, currentColor) top right / var(--corner-line) var(--corner-length),
+    linear-gradient(currentColor, currentColor) bottom left / var(--corner-length) var(--corner-line),
+    linear-gradient(currentColor, currentColor) bottom left / var(--corner-line) var(--corner-length),
+    linear-gradient(currentColor, currentColor) bottom right / var(--corner-length) var(--corner-line),
+    linear-gradient(currentColor, currentColor) bottom right / var(--corner-line) var(--corner-length);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(.97);
+  transition: opacity .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+
+:where(.s-nav-cta, .s-text-link, .s-button, .s-secondary, .s-copy, .s-project-live-icon, .s-project h3 button, .s-project-links a, .s-footer-resume, .s-footer-bottom a, .s-portrait-toggle, .s-layer-buttons button) {
+  position: relative;
+}
+
+:where(.s-footer a, .s-footer button, .s-portrait-toggle, .s-layer-buttons button, .s-filters button[aria-pressed=true], .s-button)::after {
+  color: var(--s-mint);
+}
+
+.p-hover-pointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  opacity: 0;
+  transition: opacity .16s ease;
+  pointer-events: none;
+}
+
+.p-hover-pointer[data-visible] { opacity: .85; }
+.p-hover-pointer::after {
+  inset: 0;
+  --corner-length: 4px;
+  opacity: 1;
+  transform: none;
+}
+.p-hover-pointer[data-expanded]::after { --corner-length: 7px; }
+.p-hover-pointer[data-light]::after { color: var(--s-mint); }
+body:has(dialog[open]) .p-hover-pointer { visibility: hidden; }
+
+@media (hover: hover) and (pointer: fine) {
+  .s-nav a:hover { color: var(--s-accent); }
+}
+
+:where(.s-nav a, .s-nav-cta, .s-text-link, .s-button, .s-secondary, .s-copy, .s-filters button, .s-project-live-icon, .s-project h3 button, .s-project-links a, .s-footer-resume, .s-footer-bottom a, .s-portrait-toggle, .s-layer-buttons button):focus-visible::after,
+.s-project-preview:focus-visible .s-project-open::after {
+  opacity: .85;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button)::after { transition-duration: 0s; }
+}
+
 .s-stack-scene { --mouse-x: 0; --mouse-y: 0; }
 .s-stack-planes { translate: calc(var(--mouse-x) * 1px) calc(var(--mouse-y) * 1px); }
 .m-network { translate: calc(var(--mouse-x) * -.65px) calc(var(--mouse-y) * -.65px); }
 .p-scene-light { position: absolute; width: 280px; height: 280px; top: 50%; left: 50%; margin: -140px; background: radial-gradient(circle, var(--p-spotlight), transparent 65%); translate: calc(var(--mouse-x) * 8px) calc(var(--mouse-y) * 8px); opacity: 0; transition: opacity .45s; }
 .s-explorer:hover .p-scene-light { opacity: 1; }
 @media (hover: none), (pointer: coarse), (max-width: 899px), (prefers-reduced-motion: reduce) {
-  .p-follower, .p-scene-light { display: none; }
+  .p-scene-light { display: none; }
   .s-stack-planes, .m-network { translate: none; }
 }
 .s-paused .p-scene-light { display: none; }.s-paused .s-stack-planes, .s-paused .m-network { translate: none; }
-@media print { .p-follower, .p-scene-light { display: none; } }
+@media print { .p-hover-pointer, .p-scene-light { display: none; } }

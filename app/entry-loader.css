@@ -1,0 +1,90 @@
+@property --entry-percent {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.s-entry-loader { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .s-home-entry {
+    --entry-count-duration: 1.65s;
+    --entry-exit-delay: calc(var(--entry-count-duration) + .25s);
+    --hero-entry-delay: calc(var(--entry-exit-delay) + .3s);
+  }
+
+  .s-entry-loader {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    place-items: center;
+    background: var(--s-dark);
+    color: var(--s-on-dark);
+    animation: entry-curtain-out .84s cubic-bezier(.55,.05,.24,1) var(--entry-exit-delay) both;
+  }
+
+  .s-entry-signature {
+    position: relative;
+    padding-inline: .12em .24em;
+    font-family: "Segoe Script", "Snell Roundhand", "Brush Script MT", var(--s-serif);
+    font-size: clamp(58px, 13vw, 134px);
+    font-style: italic;
+    line-height: 1.35;
+    letter-spacing: -.075em;
+    transform: rotate(-7deg);
+  }
+
+  .s-entry-ink {
+    display: block;
+    animation: entry-signature-in 1.18s cubic-bezier(.25,.64,.33,1) .12s both;
+  }
+
+  .s-entry-signature::after {
+    content: "";
+    position: absolute;
+    inset-inline: 13% 10%;
+    inset-block-end: .15em;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--s-mint);
+    transform-origin: left;
+    animation: entry-signature-stroke .46s ease-out 1.1s both;
+  }
+
+  .s-entry-progress {
+    position: absolute;
+    inset-inline-end: max(24px, env(safe-area-inset-right));
+    inset-block-end: max(24px, env(safe-area-inset-bottom));
+    min-inline-size: 4ch;
+    color: var(--s-mint);
+    font: 500 clamp(18px, 3vw, 36px)/1 var(--s-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    counter-reset: entry-progress var(--entry-percent);
+    animation: entry-count var(--entry-count-duration) cubic-bezier(.32,.12,.42,1) both;
+  }
+
+  .s-entry-progress::after { content: counter(entry-progress) "%"; }
+}
+
+@keyframes entry-signature-in {
+  from { opacity: 0; transform: translateY(.13em); clip-path: inset(-.15em 100% -.15em -.15em); }
+  28% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(-.15em -.15em -.15em -.15em); }
+}
+
+@keyframes entry-signature-stroke {
+  from { transform: scaleX(0) rotate(-3deg); }
+  to { transform: scaleX(1) rotate(-3deg); }
+}
+
+@keyframes entry-count {
+  from { --entry-percent: 0; }
+  to { --entry-percent: 100; }
+}
+
+@keyframes entry-curtain-out {
+  from { transform: translateY(0); visibility: visible; }
+  to { transform: translateY(-100%); visibility: hidden; }
+}

@@ -1,0 +1,96 @@
+.a-orbit-fallback li {
+  background: var(--s-white); border: 1px solid var(--s-line); border-radius: 14px;
+  box-shadow: 0 1px 2px #1827230a;
+}
+.a-skills-heading { font-size: clamp(32px, 5vw, 64px); letter-spacing: -.06em; }
+.a-orbit-stage { height: 235svh; margin-block: 32px; }
+.a-orbit-panel {
+  --orbit-diameter: min(77vw, 420px, 58svh);
+  position: sticky; top: 96px; display: grid; place-items: center; isolation: isolate;
+  min-height: min(68svh, 570px); border-radius: 16px; background: var(--s-dark); color: var(--s-on-dark);
+}
+.a-orbit-panel::before {
+  content: ""; grid-area: 1 / 1; width: calc(var(--orbit-diameter) - 26px); aspect-ratio: 1;
+  border: 1px dashed var(--s-dark-line); border-radius: 50%; pointer-events: none;
+}
+.a-orbit-arc, .a-orbit-wheel { grid-area: 1 / 1; position: relative; width: var(--orbit-diameter); aspect-ratio: 1; border-radius: 50%; }
+.a-orbit-arc::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: conic-gradient(var(--s-mint) var(--orbit-progress, 0%), var(--s-dark-line) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+}
+.a-orbit-node { position: absolute; inset: 0; display: grid; justify-items: center; align-items: start; transform: rotate(var(--node-angle)); pointer-events: none; }
+.a-orbit-node > div { margin-top: -19px; }
+.a-orbit-node button {
+  display: grid; place-items: center; width: 38px; height: 38px; pointer-events: auto; border-radius: 50%;
+  background: var(--s-dark); color: var(--s-on-dark); border: 1px solid var(--s-dark-line);
+  transform: rotate(calc(-1 * var(--node-angle))); font-size: 11px;
+}
+.a-orbit-node button { transition: background .2s, color .2s, scale .32s cubic-bezier(.16,1,.3,1); }
+.a-orbit-node button:hover { border-color: var(--s-mint); }
+.a-orbit-node button[aria-pressed="true"] { background: var(--s-mint); color: var(--s-dark); scale: 1.16; }
+.a-orbit-content { grid-area: 1 / 1; display: grid; width: min(50vw, 245px); text-align: center; pointer-events: none; }
+.a-orbit-entry { grid-area: 1 / 1; }
+.a-orbit-content h3 { margin-bottom: 8px; font-size: clamp(18px, 3vw, 30px); }
+.a-orbit-emblem { display: inline-block; margin-bottom: 9px; color: var(--s-mint); }
+.a-orbit-chips {
+  list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 5px; color: var(--s-dark-muted); font-size: clamp(9px, 2.1vw, 12px);
+}
+.a-orbit-chips li { border: 1px solid var(--s-dark-line); border-radius: 20px; padding: 3px 7px; overflow-wrap: anywhere; }
+.a-orbit-fallback { display: none; list-style: none; padding: 0; }
+.a-orbit-fallback li { display: grid; gap: 5px; padding: 15px; }
+
+.a-rolodex { margin-block: 28px; font: 600 clamp(20px, 4vw, 42px)/1.2 var(--s-display); letter-spacing: -.04em; }
+.a-rolodex-slot { display: inline-grid; text-align: left; perspective: 330px; transform-style: preserve-3d; color: var(--s-accent); }
+.a-rolodex-slot > span { grid-area: 1 / 1; transform-origin: left center; backface-visibility: hidden; }
+.a-rolodex-measure { visibility: hidden; }
+
+.a-clip-heading { font: 600 clamp(35px, 7vw, 98px)/.98 var(--s-display); letter-spacing: -.07em; }
+.a-clip-word { display: inline-block; overflow: clip; margin-inline-end: .23em; padding-block: .12em; margin-block: -.12em; }
+.a-clip-word > span { display: inline-block; }
+.a-underline { position: relative; isolation: isolate; display: inline-block; }
+.a-underline::after {
+  content: ""; position: absolute; inset: 87% -2px auto; height: .15em; z-index: -1;
+  border-top: .055em solid var(--s-accent); border-radius: 50%; transform-origin: left center; rotate: -3deg;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .a-underline::after { animation: a-underline-draw both linear; animation-timeline: view(); animation-range: entry 20% cover 34%; }
+  }
+}
+@keyframes a-underline-draw { from { scale: 0 1; } to { scale: 1 1; } }
+
+.a-assembly-stage { height: 185svh; }
+.a-assembly-frame { position: sticky; top: 96px; text-align: center; padding-block: 18px; }
+.a-assembly-frame .a-clip-heading { font-size: clamp(32px, 6vw, 72px); }
+.a-assembly-board {
+  width: min(100%, 460px); height: 310px; position: relative; margin: 30px auto 0;
+  display: grid; place-items: center; isolation: isolate; border: 1px solid var(--s-line); border-radius: 16px;
+  background: radial-gradient(circle, var(--s-line) 1px, transparent 1.5px) 0 0 / 18px 18px;
+}
+.a-assembly-link {
+  position: absolute; top: 50%; left: 50%; height: 1px; transform-origin: left center; background: var(--s-accent); z-index: -1;
+}
+.a-assembly-core, .a-assembly-piece { display: grid; place-items: center; border: 1px solid var(--s-line); border-radius: 12px; }
+.a-assembly-core { width: 79px; height: 79px; background: var(--s-dark); color: var(--s-mint); font-size: 40px; }
+.a-assembly-piece { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 78px; height: 61px; background: var(--s-white); font-size: 11px; gap: 2px; padding: 6px; box-shadow: 0 2px 6px var(--s-shadow); }
+.a-assembly-piece svg { color: var(--s-accent); }
+.a-assembly-phase { margin: 14px 0 0; color: var(--s-accent); font-size: 13px; font-weight: 650; }
+
+.s-paused .a-orbit-stage { display: none; }
+.s-paused .a-orbit-fallback { display: grid; gap: 8px; }
+.s-paused .a-assembly-stage { height: auto; }
+.s-paused .a-assembly-frame { position: relative; top: auto; }
+.s-paused .a-assembly-board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; height: auto; }
+.s-paused .a-assembly-core { grid-column: 1 / -1; }
+.s-paused .a-assembly-piece { position: static; translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  .a-orbit-stage { display: none; }
+  .a-orbit-fallback { display: grid; gap: 8px; }
+  .a-assembly-stage { height: auto; }
+  .a-assembly-frame { position: relative; top: auto; }
+  .a-assembly-board { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; height: auto; }
+  .a-assembly-core { grid-column: 1 / -1; }
+  .a-assembly-piece { position: static; translate: none; }
+}

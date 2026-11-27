@@ -37,10 +37,8 @@ async function generate() {
   strokePath([[77, 43], [80, 42], [83, 42], [86, 43]]);
   strokePath([[46, 44], [42, 45], [38, 46]], true);
   const frameStroke = (x, y) => frame.get(`${x}:${y}`);
-  const lines = [];
   const tones = [];
   for (let y = 0; y < rows; y++) {
-    let line = '';
     const runs = [];
     for (let x = 0; x < columns; x++) {
       const offset = (y * columns + x) * 3;
@@ -56,15 +54,13 @@ async function generate() {
       const stroke = frameStroke(x, y);
       const tone = stroke ? (y >= 50 ? 12 : 15) : background ? 0 : Math.max(2, Math.round(Math.pow(light, .8) * 15));
       const char = stroke === '-' && y >= 50 ? '=' : stroke || (background ? ' ' : ramp[Math.round(light * (ramp.length - 1))]);
-      line += char;
       if (runs.at(-1)?.tone === tone) runs.at(-1).text += char;
       else runs.push({ tone, text: char });
     }
-    lines.push(line);
-    tones.push(runs);
+    tones.push(runs.map(({ tone, text }) => tone.toString(16) + text));
   }
   await fs.writeFile(path.join(__dirname, '../app/ascii-portrait-data.js'),
-    `// Generated from Fareed's supplied portrait by scripts/generate-ascii.cjs.\nexport const asciiPortrait = ${JSON.stringify(lines.join('\n'))};\nexport const portraitTones = ${JSON.stringify(tones)};\n`);
+    `// Generated from Fareed's supplied portrait by scripts/generate-ascii.cjs.\n// Each run begins with a hexadecimal tone followed by its characters.\nexport const portraitRows = [\n${tones.map(line => '  ' + JSON.stringify(line)).join(',\n')}\n];\n`);
   console.log(`Generated ${columns} x ${rows} ASCII portrait.`);
 }
 generate().catch(error => { console.error(error); process.exitCode = 1; });

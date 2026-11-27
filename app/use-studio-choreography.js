@@ -15,19 +15,12 @@ export default function useStudioChoreography(scope, paused) {
       if (!context.conditions.motion) return;
       const root = scope.current;
       if (!root) return;
-      const title = root.querySelector('.s-hero-copy h1');
-      const split = SplitText.create(title, { type: 'words,chars', mask: 'words', wordsClass: 's-title-word', charsClass: 's-title-char', aria: 'auto' });
-      const entrance = gsap.timeline({ defaults: { ease: 'power4.out' } });
-      entrance.from(split.chars, { yPercent: 115, rotate: 9, opacity: 0, duration: 1.05, stagger: 0.018, transformOrigin: '0% 100%' }, 0.12)
-        .from(root.querySelector('.s-intro'), { y: 20, opacity: 0, duration: 0.65 }, 0)
-        .from(root.querySelectorAll('.s-hero-description, .s-hero-actions, .s-signoff'), { y: 30, opacity: 0, duration: 0.85, stagger: 0.12 }, 0.5)
-        .from(root.querySelector('.s-portrait-card'), { y: 45, clipPath: 'inset(8% 0 88% 0)', opacity: 0, duration: 1.15, clearProps: 'clipPath,opacity,transform' }, 0.2)
-        .from(root.querySelectorAll('.s-ascii-line'), { opacity: 0, filter: 'blur(5px)', duration: .55, stagger: .006, clearProps: 'opacity,filter' }, 0.45)
-        .from(root.querySelectorAll('.s-plane'), { y: 50, opacity: 0, duration: 1.1, stagger: 0.13, clearProps: 'opacity' }, 0.6);
-
+      // Keep reveals available when navigation jumps past a section and the
+      // visitor later returns to it from either direction.
+      const revealOnScroll = { end: 'bottom top', toggleActions: 'restart none restart none' };
       root.querySelectorAll('.s-section-head h2, .s-about-copy h2, .s-notebook h2').forEach(heading => {
         const words = SplitText.create(heading, { type: 'words', mask: 'words', wordsClass: 's-heading-word', aria: 'auto' });
-        gsap.from(words.words, { yPercent: 115, rotate: 4, opacity: 0.1, stagger: 0.07, duration: 0.9, ease: 'power4.out', scrollTrigger: { trigger: heading, start: 'top 88%', once: true } });
+        gsap.from(words.words, { yPercent: 115, rotate: 4, opacity: 0.1, stagger: 0.07, duration: 0.9, ease: 'power4.out', scrollTrigger: { ...revealOnScroll, trigger: heading, start: 'top 88%' } });
       });
 
       root.querySelectorAll('.s-capability, .s-experience-list > div, .s-process-step, .s-note, .s-education').forEach((element, index) => {
@@ -37,7 +30,7 @@ export default function useStudioChoreography(scope, paused) {
       const process = root.querySelector('.s-process-grid');
       gsap.fromTo(process, { '--process-progress': 0 }, { '--process-progress': 1, ease: 'none', scrollTrigger: { trigger: process, start: 'top 85%', end: 'bottom 45%', scrub: 0.6 } });
       const footer = root.querySelector('.s-footer-invitation');
-      gsap.from(footer, { y: 75, opacity: 0.15, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: footer, start: 'top 95%', once: true } });
+      gsap.from(footer, { y: 75, opacity: 0.15, duration: 1.2, ease: 'power4.out', scrollTrigger: { ...revealOnScroll, trigger: footer, start: 'top 95%' } });
       gsap.from(root.querySelector('.a-scene'), { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.s-about', start: 'top 80%', once: true } });
 
       const header = root.querySelector('.s-header');

@@ -1,0 +1,45 @@
+@font-face {
+  font-family: "Portfolio Pressure";
+  src: url("/fonts/mona-sans-variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+.text-pressure {
+  display: inline-grid;
+  font-family: "Portfolio Pressure", sans-serif;
+  font-style: normal;
+  font-kerning: none;
+  white-space: pre;
+}
+
+.text-pressure__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.text-pressure__reserve,
+.text-pressure__letters {
+  grid-area: 1 / 1;
+}
+
+.text-pressure__reserve {
+  visibility: hidden;
+  font-variation-settings: "wght" 900, "wdth" 125, "ital" 1;
+}
+
+.text-pressure__letters > span {
+  display: inline-block;
+  font-variation-settings: "wght" var(--pressure-weight), "wdth" var(--pressure-width), "ital" 0;
+  transition: font-variation-settings 90ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-pressure__letters > span {
+    transition: none;
+  }
+}

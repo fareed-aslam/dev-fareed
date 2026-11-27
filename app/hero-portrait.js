@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
-import { portraitTones } from './ascii-portrait-data';
+import { portraitMarkup } from './ascii-portrait-art';
 import PortraitParticles from './portrait-particles';
 
 export default function HeroPortrait({ children }) {
@@ -27,7 +27,7 @@ export default function HeroPortrait({ children }) {
     <div className="s-portrait-turn" ref={surface}>
       <div className="s-portrait-front" aria-hidden={revealed} inert={revealed}>
         <div className="s-portrait-heading"><span>The person behind the pixels</span><span>01 / Portrait</span></div>
-        <div className="s-portrait-art" role="img" aria-label="ASCII portrait of Muhammad Fareed, wearing glasses and a dark jacket"><pre aria-hidden="true">{portraitTones.map((line, y) => <span className="s-ascii-line" style={{ '--ascii-delay': (y % 12) * 7 }} key={y}>{line.map((run, x) => <span key={x} style={{ opacity: run.tone / 15 }}>{run.text}</span>)}{'\n'}</span>)}</pre></div>
+        <div className="s-portrait-art" role="img" aria-label="ASCII portrait of Muhammad Fareed, wearing glasses and a dark jacket"><pre aria-hidden="true" dangerouslySetInnerHTML={portraitMarkup} /></div>
         <div className="s-portrait-caption"><span>Muhammad Fareed<strong>Human. Developer. Detail person.</strong></span><span className="s-portrait-format">Rendered in characters.</span></div>
       </div>
       <div id="hero-stack-face" className="s-portrait-back" aria-hidden={!revealed} inert={!revealed}>{children}</div>
