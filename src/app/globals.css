@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --zayla-white: #ffffff;
+  --zayla-red: #fd321c;
+  --zayla-orange: #ff8a00;
+  --zayla-dark: #121212;
+  --zayla-card: #1f1f1f;
+  --zayla-glass: rgba(45, 45, 45, 0.3);
+  --zayla-black: #000000;
+  --zayla-border: rgba(255, 255, 255, 0.2);
+  --zayla-border-subtle: rgba(255, 255, 255, 0.1);
+  --zayla-muted: #bfbbbb;
+  --zayla-subtle: #8f8f8f;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+/* Exact Zayla gradients */
+.bg-zayla-gradient-105 {
+  background: linear-gradient(105deg, #fd321c 0%, #ff8a00 100%);
+}
+
+.bg-zayla-gradient-171 {
+  background: linear-gradient(171deg, #fd321c 0%, #ff8a00 110%);
+}
+
+.bg-zayla-gradient-135 {
+  background: linear-gradient(135deg, #fd321c 0%, #ff8a00 100%);
+}
+
+.bg-zayla-glass {
+  background: rgba(45, 45, 45, 0.34);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+}
+
+/* Horizontal fade masks */
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 12.5%,
+    rgba(0, 0, 0, 1) 87.5%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 12.5%,
+    rgba(0, 0, 0, 1) 87.5%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.mask-fade-kicker {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 20%,
+    rgba(0, 0, 0, 1) 80%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 20%,
+    rgba(0, 0, 0, 1) 80%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.mask-fade-bottom {
+  -webkit-mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Tactile studio film grain */
+.studio-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Living motion gradient animations */
+@keyframes about-orb-drift-a {
+  0%, 100% {
+    transform: translate3d(-10%, -6%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12%, 8%, 0) scale(1.16);
+  }
+}
+
+@keyframes about-orb-drift-b {
+  0%, 100% {
+    transform: translate3d(10%, 6%, 0) scale(1.08);
+  }
+  50% {
+    transform: translate3d(-14%, -8%, 0) scale(0.94);
+  }
+}
+
+.animate-about-orb-a {
+  animation: about-orb-drift-a 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-about-orb-b {
+  animation: about-orb-drift-b 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes wave-breathe {
+  0%, 100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(0, -1.5%, 0);
+  }
+}
+
+.animate-wave-breathe {
+  animation: wave-breathe 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Silky smooth marquee speeds */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.zayla-marquee-hero {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 50s linear infinite;
+  will-change: transform;
+}
+
+.zayla-marquee-kicker {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 14s linear infinite;
+  will-change: transform;
+}
+
+.zayla-marquee-footer {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 54s linear infinite;
+  will-change: transform;
+}
+
+/* Exact Zayla Per-Letter Staggered Roll Animation */
+.letter-roll-wrap {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.15em;
+  vertical-align: middle;
+}
+
+.letter-roll-char {
+  display: inline-block;
+  text-shadow: 0px 1.15em currentColor;
+  transform: translateY(0);
+  transition-property: transform, color;
+  transition-duration: 680ms, 220ms;
+  transition-timing-function: cubic-bezier(0.625, 0.05, 0, 1), ease;
+  will-change: transform;
+}
+
+.group:hover .letter-roll-char,
+.letter-roll-trigger:hover .letter-roll-char {
+  transform: translateY(-1.15em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zayla-marquee-hero,
+  .zayla-marquee-kicker,
+  .zayla-marquee-footer,
+  .animate-about-orb-a,
+  .animate-about-orb-b,
+  .animate-wave-breathe {
+    animation: none;
+  }
+  .letter-roll-char {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #111113 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
