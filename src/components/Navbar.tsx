@@ -24,16 +24,21 @@ export function Navbar({ onOpenResume }: NavbarProps) {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
   }, [menuOpen]);
 
   return (
     <>
-      {/* Zayla Centered Frosted-Glass Floating Top Overlay — turns the header & menu glassy on open */}
+      {/* Zayla Centered Frosted-Glass Full-Viewport Overlay — fits completely on every screen */}
       <AnimatePresence>
         {menuOpen && (
           <>
@@ -43,24 +48,24 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-black/55 backdrop-blur-[3px]"
+              className="fixed inset-0 z-[45] bg-black/65 backdrop-blur-[4px]"
             />
 
             <motion.div
-              initial={{ opacity: 0, y: -24, scaleY: 0.94 }}
-              animate={{ opacity: 1, y: 0, scaleY: 1 }}
-              exit={{ opacity: 0, y: -18, scaleY: 0.95 }}
-              transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: -20, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -16, scale: 0.98 }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 transformOrigin: 'top center',
-                backgroundColor: 'rgba(34, 34, 38, 0.44)',
+                backgroundColor: 'rgba(28, 28, 32, 0.62)',
                 backdropFilter: 'blur(50px) saturate(145%)',
                 WebkitBackdropFilter: 'blur(50px) saturate(145%)',
               }}
               role="dialog"
               aria-modal="true"
               aria-label="Site navigation"
-              className="fixed top-2.5 left-2.5 right-2.5 z-45 rounded-[12px] border border-white/15 pt-28 sm:pt-32 pb-10 sm:pb-12 px-6 sm:px-10 shadow-[0_28px_90px_rgba(0,0,0,0.8)] overflow-hidden"
+              className="fixed inset-2.5 sm:inset-3 z-[46] flex flex-col justify-between rounded-[12px] border border-white/15 pt-20 sm:pt-24 pb-5 sm:pb-7 px-5 sm:px-10 shadow-[0_28px_90px_rgba(0,0,0,0.8)] overflow-y-auto overscroll-contain"
             >
               {/* Subtle top glass hairline highlight */}
               <div
@@ -68,8 +73,8 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                 className="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
               />
 
-              {/* Exact Zayla Centered Stacked Uppercase Links */}
-              <nav className="max-w-[1440px] mx-auto flex flex-col items-center gap-1 sm:gap-2">
+              {/* Exact Zayla Centered Stacked Uppercase Links — dynamically scales to viewport height */}
+              <nav className="w-full max-w-[1440px] mx-auto my-auto py-3 flex flex-col items-center gap-[clamp(0.15rem,1dvh,0.5rem)]">
                 {MENU_LINKS.map((item, idx) => (
                   <motion.a
                     key={item.href}
@@ -82,7 +87,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                       duration: 0.36,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="group letter-roll-trigger font-display text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.04em] leading-[1.06] text-white hover:text-[#FD321C] transition-colors py-1"
+                    className="group letter-roll-trigger font-display text-[clamp(1.5rem,min(7vw,5.2dvh),3.35rem)] font-bold tracking-[-0.04em] leading-[1.08] text-white hover:text-[#FD321C] transition-colors py-0.5 sm:py-1"
                   >
                     <LetterRollText text={item.label} staggerMs={16} />
                   </motion.a>
@@ -90,7 +95,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               </nav>
 
               {/* Clean bottom strip inside glass drawer */}
-              <div className="max-w-[1440px] mx-auto mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs uppercase tracking-[0.06em] text-[#BFBBBB]">
+              <div className="w-full max-w-[1440px] mx-auto pt-4 sm:pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs uppercase tracking-[0.06em] text-[#BFBBBB] shrink-0">
                 <a
                   href={`mailto:${PROFILE.email}`}
                   className="hover:text-white transition-colors"
