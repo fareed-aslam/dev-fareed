@@ -11,6 +11,25 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: '/scholar',
+        destination: 'https://scholar.google.com/citations?user=OUjjNxkAAAAJ',
+        permanent: true,
+      },
+      {
+        source: '/orcid',
+        destination: 'https://orcid.org/0009-0008-1678-0634',
+        permanent: true,
+      },
+      {
+        source: '/rg',
+        destination: 'https://www.researchgate.net/profile/Muhammad-Fareed-36',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
