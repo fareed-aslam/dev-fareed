@@ -48,7 +48,7 @@ const personJsonLd = {
   ],
   sameAs: [
     'https://github.com/fareed-aslam',
-    'https://www.linkedin.com/in/fareed-m/',
+    'https://www.linkedin.com/in/fareed-mughal',
     'https://scholar.google.com/citations?user=OUjjNxkAAAAJ',
     'https://orcid.org/0009-0008-1678-0634',
     'https://www.researchgate.net/profile/Muhammad-Fareed-36',
